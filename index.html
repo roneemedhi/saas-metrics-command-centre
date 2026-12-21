@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaaS Metrics Command Centre, One operating view for SaaS and AI cost</title>
+<meta name="description" content="SaaS Metrics Command Centre: One operating view for SaaS and AI cost. Free dashboard for SaaS founders and product leaders, with a searchable AI Concept Atlas of 710 terms.">
+<meta property="og:title" content="SaaS Metrics Command Centre"><meta property="og:description" content="One operating view for SaaS and AI cost">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saasmetrics.productbyronee.me/">
+<meta property="og:image" content="https://saasmetrics.productbyronee.me/og.svg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="src/styles.css">
+<script src="https://auth.productbyronee.me/admin-check.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="brand"><b>AI</b> SaaS Metrics Command Centre</div>
+<nav class="navlinks" aria-label="Main"><a href="#dashboard" data-i18n="dashboard">Dashboard</a><a href="#atlas" data-i18n="atlas">AI Concept Atlas</a><a href="#about">About</a></nav>
+<div class="controls">
+<label class="muted" for="lang">Language</label>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option></select>
+<button class="btn" id="theme" type="button">Dark / light</button>
+<span class="badge" id="admin-badge" hidden>Admin</span>
+</div></div></header>
+<main class="wrap">
+<section class="hero">
+<div><p class="eyebrow">Free AI dashboard · No sign-up · On-device</p>
+<h1>One operating view for SaaS and AI cost</h1><p class="lede">Revenue, retention, support and AI cost live in five dashboards. Health score, alerts and scenario planner in one view.</p>
+<p class="muted">For SaaS founders and product leaders. Inputs: MRR USD, Monthly growth %, Monthly churn %, Activation %, Support tickets per 100 users, AI cost % of revenue.</p>
+<div class="actions"><a class="btn primary" href="#dashboard">Open dashboard</a><a class="btn" href="#atlas">Explore 710 AI terms</a></div>
+<div id="chips" aria-label="Contextual AI concepts" style="margin-top:14px"></div></div>
+<div class="heroart" aria-hidden="true"><canvas id="hero-canvas"></canvas><div class="score"><span data-i18n="verdict">Verdict</span><b id="score">–</b><span id="verdict">Loading</span></div></div>
+</section>
+<section id="dashboard" class="grid" aria-label="Dashboard">
+<div class="card span4"><h2>Your inputs</h2><div id="fields"></div>
+<div class="actions"><button class="btn" id="sample" type="button" data-i18n="sample">Load sample</button><button class="btn" id="reset" type="button" data-i18n="reset">Reset</button></div>
+<p class="muted">State saves on this device only. No data leaves your browser.</p></div>
+<div class="card span8"><h2>Results</h2><div class="kpis" id="kpis"></div>
+<h3 style="margin-top:20px">Score breakdown, units 0 to 100</h3><div id="chart"></div>
+<h3 style="margin-top:20px" data-i18n="recs">Recommendations</h3><ul id="recs"></ul>
+<div class="actions"><button class="btn primary" id="export" type="button" data-i18n="export">Export report</button><button class="btn" id="copy" type="button">Copy summary</button>
+<a class="btn" href="https://productbyronee.me" rel="noopener">Premium help, enquiry only</a></div></div>
+<div class="card span12"><h2>Detail table</h2><div style="overflow-x:auto"><table><thead><tr><th>Item</th><th>Value</th><th>Status</th><th>Next step</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</section>
+<section id="atlas" class="card" aria-label="AI Concept Atlas">
+<h2 data-i18n="atlas">AI Concept Atlas</h2>
+<p class="muted">Every AI term from the sprint taxonomy, searchable in this app. Plain-English definition, why it matters, example, risk and related terms for each entry. Coverage counter below is live.</p>
+<div class="atlas-tools"><input type="search" id="atlas-search" placeholder="Search 710 AI terms" aria-label="Search AI terms">
+<select id="atlas-cat" aria-label="Category filter"></select>
+<button class="btn" id="prev" type="button">Previous</button><button class="btn" id="next" type="button">Next</button></div>
+<p id="atlas-count" class="muted" role="status"></p><div class="termgrid" id="terms"></div>
+</section>
+<section id="about" class="grid"><div class="card span6"><h2>Who it helps</h2><p>SaaS founders and product leaders. Revenue, retention, support and AI cost live in five dashboards.</p><p class="muted">Competitors and alternatives: SaaS analytics, BI dashboards. Gap this fills: SaaS health plus AI cost in one verdict.</p></div>
+<div class="card span6"><h2>Honest limits</h2><p>Free planning tool, not professional advice. Scores are decision aids from your inputs, verify important decisions with real data, evals and qualified experts. No payments in this app, premium help is enquiry-only.</p></div></section>
+</main>
+<dialog id="concept" aria-label="Concept detail"><div id="concept-body"></div>
+<form method="dialog"><button class="btn primary" style="margin-top:16px">Close</button></form></dialog>
+<footer><div class="wrap">© Ronee Medhi · <a href="https://productbyronee.me/">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/">LinkedIn</a></div></footer>
+<script type="module" src="src/app.js"></script>
+</body></html>
