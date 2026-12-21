@@ -1,9 +1,0 @@
-name: Unpack v1.2.0
-on: {workflow_dispatch: null, push: {paths: ["*.zip"]}}
-permissions: {contents: write}
-jobs:
-  unpack:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: 'set -e;z=$(ls *.zip);rm -rf /tmp/u;mkdir /tmp/u;unzip -q "$z" -d /tmp/u;s=/tmp/u;[ -f $s/index.html ]||s=$(dirname $(find /tmp/u -mindepth 2 -maxdepth 2 -name index.html|head -1));ls .github/workflows>/tmp/w;if [ -f $s/.github/workflows/ci.yml ];then cmp -s $s/.github/workflows/ci.yml .github/workflows/ci.yml||cp $s/.github/workflows/ci.yml ci-v120-workflow.txt;fi;cp -a $s/. .;git checkout HEAD -- .github/workflows/;for f in .github/workflows/*;do grep -qx $(basename $f) /tmp/w||rm $f;done;rm $z;git config user.name roneemedhi;git config user.email roneemedhi@users.noreply.github.com;git add -A;git commit -m "Redesign unique dynamic UI UX v1.2.0";git push'
