@@ -1,14 +1,15 @@
 
 import {CONFIG,compute,clamp} from "./logic.js";
+import {escapeHtml as escHtml,sanitizeState,migrateStored,serializeState,safeStore,exportId,parseFeatureFlags,CircuitBreaker,fetchWithResilience,validateField} from "./engineering.js";
+const FLAGS=parseFeatureFlags(location.search);const healthBreaker=new CircuitBreaker();
 import {CATEGORIES,TERMS,conceptDetail,searchConcepts} from "./concepts.js";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I18N={en:{dashboard:"Dashboard",atlas:"AI Concept Atlas",export:"Export report",sample:"Load sample",reset:"Reset",search:"Search 700+ AI terms",verdict:"Verdict",recs:"Recommendations"},
 hi:{dashboard:"डैशबोर्ड",atlas:"AI कॉन्सेप्ट एटलस",export:"रिपोर्ट निर्यात करें",sample:"नमूना लोड करें",reset:"रीसेट",search:"700+ AI शब्द खोजें",verdict:"निर्णय",recs:"सिफ़ारिशें"},
 es:{dashboard:"Panel",atlas:"Atlas de conceptos de IA",export:"Exportar informe",sample:"Cargar ejemplo",reset:"Restablecer",search:"Buscar más de 700 términos de IA",verdict:"Veredicto",recs:"Recomendaciones"}};
-let state={...CONFIG.defaults};
-try{const saved=JSON.parse(localStorage.getItem(CONFIG.repo)||"null");if(saved)state={...state,...saved}}catch(e){}
+let state;try{state=migrateStored(localStorage.getItem(CONFIG.repo),CONFIG).state}catch(e){state={...CONFIG.defaults}}
 let page=0;const PAGE=24;
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const esc=escHtml;
 function render(){
   const r=compute(state);
   const scoreEl=$("#score");const from=Number(scoreEl.textContent)||0;const t0=performance.now();
@@ -18,7 +19,7 @@ function render(){
   $("#chart").innerHTML=r.series.map(s=>`<div class="bar-row"><span>${esc(s[0])}</span><div class="bar" role="img" aria-label="${esc(s[0])} ${Math.round(clamp(s[1],0,100))} of 100"><i style="width:${clamp(s[1],0,100)}%"></i></div><b>${Math.round(clamp(s[1],0,100))}/100</b></div>`).join("");
   $("#rows").innerHTML=r.rows.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
   $("#recs").innerHTML=r.recs.map(x=>`<li>${esc(x)}</li>`).join("");
-  localStorage.setItem(CONFIG.repo,JSON.stringify(state));
+  safeStore(localStorage,CONFIG.repo,serializeState(state));
   window.__result=r;
 }
 function buildFields(){
@@ -30,7 +31,8 @@ function buildFields(){
   }).join("");
   $$("#fields [data-k]").forEach(el=>el.addEventListener("input",()=>{
     const f=CONFIG.fields.find(x=>x.k===el.dataset.k);
-    state[el.dataset.k]=f.t==="select"?el.value:Number(el.value);
+    state[el.dataset.k]=validateField(f,el.value);
+    el.setAttribute("aria-invalid",String(state[el.dataset.k]!==el.value&&f.t!=="select"));
     const lab=$("#v-"+el.dataset.k);if(lab)lab.textContent=el.value+f.u;
     render();
   }));
@@ -51,7 +53,7 @@ function openConcept(term,cat){
 }
 function reportText(){
   const r=window.__result;
-  return `${CONFIG.name} report\n${CONFIG.tag}\n\nScore: ${r.score}/100\nVerdict: ${r.verdict}\n\nInputs:\n${CONFIG.fields.map(f=>`- ${f.l}: ${state[f.k]}${f.u}`).join("\n")}\n\nRecommendations:\n${r.recs.map(x=>"- "+x).join("\n")}\n\nContextual AI concepts: ${CONFIG.chips.join(", ")}\nAI Concept Atlas coverage: ${TERMS.length} terms across ${CATEGORIES.length} categories.\nLive: ${CONFIG.live}\nFree tool. Premium help is enquiry-only via https://productbyronee.me\n`;
+  return `${CONFIG.name} report\n${CONFIG.tag}\nExport ID: ${exportId(state,CONFIG)} (same inputs, same ID)\n\nScore: ${r.score}/100\nVerdict: ${r.verdict}\n\nInputs:\n${CONFIG.fields.map(f=>`- ${f.l}: ${state[f.k]}${f.u}`).join("\n")}\n\nRecommendations:\n${r.recs.map(x=>"- "+x).join("\n")}\n\nContextual AI concepts: ${CONFIG.chips.join(", ")}\nAI Concept Atlas coverage: ${TERMS.length} terms across ${CATEGORIES.length} categories.\nLive: ${CONFIG.live}\nFree tool. Premium help is enquiry-only via https://productbyronee.me\n`;
 }
 function init(){
   buildFields();render();
@@ -66,8 +68,12 @@ function init(){
     return hit?`<button class="chip" data-term="${esc(hit[0])}" data-cat="${hit[1]}" title="Open concept">${esc(ch)}</button>`:`<span class="chip">${esc(ch)}</span>`;
   }).join("");
   $$("#chips .chip[data-term]").forEach(b=>b.addEventListener("click",()=>openConcept(b.dataset.term,Number(b.dataset.cat))));
+  let exporting=false;
   $("#export").addEventListener("click",()=>{
-    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([reportText()],{type:"text/plain"}));a.download=CONFIG.repo+"-report.txt";a.click();URL.revokeObjectURL(a.href);
+    if(exporting||!FLAGS.export)return;exporting=true;
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([reportText()],{type:"text/plain"}));a.download=CONFIG.repo+"-"+exportId(state,CONFIG)+".txt";a.click();URL.revokeObjectURL(a.href);
+    $("#app-status").textContent="Report exported, "+exportId(state,CONFIG);
+    setTimeout(()=>{exporting=false},300);
   });
   $("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(reportText());$("#copy").textContent="Copied"}catch(e){$("#copy").textContent="Copy failed"}});
   $("#sample").addEventListener("click",()=>{state={...CONFIG.defaults};buildFields();render()});
@@ -101,4 +107,17 @@ function drawHero(){
   }
   frame();
 }
-init();
+function showError(msg){const b=$("#app-error");if(b){b.hidden=false;
+  b.textContent=msg+" ";const btn=document.createElement("button");btn.className="btn";
+  btn.type="button";btn.textContent="Reload";btn.addEventListener("click",()=>location.reload());b.appendChild(btn)}}
+window.addEventListener("error",()=>showError("Something went wrong in the page. Your on-device data is safe."));
+window.addEventListener("unhandledrejection",()=>showError("A background check failed. The dashboard still works."));
+function syncOnline(){const b=$("#offline-banner");if(b)b.hidden=navigator.onLine}
+window.addEventListener("online",syncOnline);window.addEventListener("offline",syncOnline);
+try{
+  if(!FLAGS.atlas){const a=$("#atlas");if(a)a.hidden=true}
+  init();syncOnline();
+  if(FLAGS.healthCheck)fetchWithResilience("./health.json",{breaker:healthBreaker})
+    .then(r=>{document.documentElement.dataset.health=r.ok?"ok":"degraded"})
+    .catch(()=>{document.documentElement.dataset.health="unreachable"});
+}catch(e){showError("The dashboard could not start. Your on-device data is safe.")}

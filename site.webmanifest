@@ -1,0 +1,16 @@
+{
+ "name": "SaaS Metrics Command Centre",
+ "short_name": "SaaS Metrics Command Cen",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#FFFFFF",
+ "theme_color": "#FFFFFF",
+ "icons": [
+  {
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

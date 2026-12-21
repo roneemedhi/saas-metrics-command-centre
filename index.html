@@ -7,10 +7,15 @@
 <meta property="og:title" content="SaaS Metrics Command Centre"><meta property="og:description" content="One operating view for SaaS and AI cost">
 <meta property="og:type" content="website"><meta property="og:url" content="https://saasmetrics.productbyronee.me/">
 <meta property="og:image" content="https://saasmetrics.productbyronee.me/og.svg">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="src/styles.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#FFFFFF"><link rel="stylesheet" href="src/styles.css">
 <script src="https://auth.productbyronee.me/admin-check.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#dashboard">Skip to dashboard</a>
+<div id="offline-banner" class="offline-banner" role="status" hidden>You are offline. The dashboard keeps working with your on-device data.</div>
+<div id="app-error" class="app-error" role="alert" hidden></div>
+<p id="app-status" class="sr-only" aria-live="polite"></p>
+<noscript><p class="offline-banner">This dashboard needs JavaScript; all computation happens on your device.</p></noscript>
 <header><div class="wrap nav">
 <div class="brand"><b>AI</b> SaaS Metrics Command Centre</div>
 <nav class="navlinks" aria-label="Main"><a href="#dashboard" data-i18n="dashboard">Dashboard</a><a href="#atlas" data-i18n="atlas">AI Concept Atlas</a><a href="#about">About</a></nav>
