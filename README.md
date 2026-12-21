@@ -34,3 +34,7 @@ https://productbyronee.me
 
 ## Licence
 MIT
+
+
+## Design, v1.2.0
+Unique terminal archetype with a live interactive stage (Pulse terminal), distinct navigation, hero, dashboard composition, chart style and motion. Free, on-device, no payments.

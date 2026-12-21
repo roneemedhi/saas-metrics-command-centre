@@ -20,7 +20,7 @@ function render(){
   $("#rows").innerHTML=r.rows.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
   $("#recs").innerHTML=r.recs.map(x=>`<li>${esc(x)}</li>`).join("");
   safeStore(localStorage,CONFIG.repo,serializeState(state));
-  window.__result=r;
+  window.__result=r;document.dispatchEvent(new CustomEvent("app:result",{detail:r}));
 }
 function buildFields(){
   $("#fields").innerHTML=CONFIG.fields.map(f=>{

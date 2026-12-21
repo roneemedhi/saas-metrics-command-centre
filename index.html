@@ -7,10 +7,10 @@
 <meta property="og:title" content="SaaS Metrics Command Centre"><meta property="og:description" content="One operating view for SaaS and AI cost">
 <meta property="og:type" content="website"><meta property="og:url" content="https://saasmetrics.productbyronee.me/">
 <meta property="og:image" content="https://saasmetrics.productbyronee.me/og.svg">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#FFFFFF"><link rel="stylesheet" href="src/styles.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#FFFFFF"><link rel="stylesheet" href="src/styles.css"><link rel="stylesheet" href="src/archetype.css">
 <script src="https://auth.productbyronee.me/admin-check.js" defer></script>
 </head>
-<body>
+<body class="arch-terminal">
 <a class="skip-link" href="#dashboard">Skip to dashboard</a>
 <div id="offline-banner" class="offline-banner" role="status" hidden>You are offline. The dashboard keeps working with your on-device data.</div>
 <div id="app-error" class="app-error" role="alert" hidden></div>
@@ -34,6 +34,7 @@
 <div id="chips" aria-label="Contextual AI concepts" style="margin-top:14px"></div></div>
 <div class="heroart" aria-hidden="true"><canvas id="hero-canvas"></canvas><div class="score"><span data-i18n="verdict">Verdict</span><b id="score">–</b><span id="verdict">Loading</span></div></div>
 </section>
+<section class="stage" aria-label="Pulse terminal"><div class="stage-head"><h2>Pulse terminal</h2><p class="muted">Ticker, sparklines and a scenario dial wired to the dashboard.</p></div><div class="stage-body" id="stage-body"><p class="muted">Loading interactive stage…</p></div></section>
 <section id="dashboard" class="grid" aria-label="Dashboard">
 <div class="card span4"><h2>Your inputs</h2><div id="fields"></div>
 <div class="actions"><button class="btn" id="sample" type="button" data-i18n="sample">Load sample</button><button class="btn" id="reset" type="button" data-i18n="reset">Reset</button></div>
@@ -60,4 +61,5 @@
 <form method="dialog"><button class="btn primary" style="margin-top:16px">Close</button></form></dialog>
 <footer><div class="wrap">© Ronee Medhi · <a href="https://productbyronee.me/">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/">LinkedIn</a></div></footer>
 <script type="module" src="src/app.js"></script>
+<script type="module" src="src/archetype.js"></script>
 </body></html>
