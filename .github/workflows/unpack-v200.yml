@@ -1,0 +1,26 @@
+name: unpack-v200
+on:
+  push:
+    paths: ["**.zip"]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack uploaded archive
+        run: |
+          ls .github/workflows > /tmp/wflist
+          mkdir -p /tmp/src && unzip -o -q *.zip -d /tmp/src
+          if [ ! -f /tmp/src/index.html ]; then inner=$(find /tmp/src -maxdepth 2 -name index.html | head -1); d=$(dirname "$inner"); mkdir -p /tmp/flat; cp -a "$d"/. /tmp/flat/; rm -rf /tmp/src; mv /tmp/flat /tmp/src; fi
+          if [ -f /tmp/src/.github/workflows/ci.yml ] && ! cmp -s /tmp/src/.github/workflows/ci.yml .github/workflows/ci.yml; then cp /tmp/src/.github/workflows/ci.yml ci-v200-workflow.txt; fi
+          cp -a /tmp/src/. .
+          git checkout HEAD -- .github/workflows
+          for f in .github/workflows/*; do b=$(basename "$f"); grep -qx "$b" /tmp/wflist || rm -f "$f"; done
+          rm -f *.zip
+          git config user.name "roneemedhi"
+          git config user.email "roneemedhi@users.noreply.github.com"
+          git add -A
+          git commit -m "Redesign unique design systems v2.0.0" || echo "nothing to commit"
+          git push
