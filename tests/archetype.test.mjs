@@ -9,6 +9,8 @@ test("unique archetype stage is wired", () => {
   assert.ok(html.includes("src/archetype.css") && html.includes("src/archetype.js"), "archetype assets");
   assert.ok(read("src/app.js").includes("app:result"), "result event dispatched");
   assert.ok(read("src/archetype.js").includes('"saas-metrics-command-centre"'), "renderer for this app");
-  assert.ok(read("src/archetype.css").includes("terminal layout variant"), "distinct layout css");
-  assert.ok(read("health.json").includes('"1.2.0"'), "health version");
+  assert.ok(read("src/archetype.css").includes("v2 design system: saas-metrics-command-centre"), "v2 bespoke design system");
+  assert.ok(html.includes("v2-saas-metrics-command-centre"), "v2 body class");
+  assert.ok(html.includes("v2-banner"), "v2 banner");
+  assert.ok(read("health.json").includes('"2.0.0"'), "health version");
 });

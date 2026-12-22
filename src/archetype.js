@@ -56,7 +56,7 @@ const R = {
   "design-taste-audit"(r) {
     return {
       html: `<div class="ba" style="--split:${aux}%">
-          <div class="ba-before"><span class="ba-tag">Before</span>${r.rows.map((row, i) => `<button type="button" class="pin${i === sel ? " on" : ""}" data-pick="${i}" style="left:${14 + i * 22}%;top:${24 + (i % 3) * 22}%" aria-label="Annotation ${esc(row[0])}">${i + 1}</button>`).join("")}<div class="ba-wire"></div></div>
+          <div class="ba-before"><span class="ba-tag">Before</span>${r.rows.map((row, i) => `<button type="button" class="pin${i === sel ? " on" : ""}" data-pick="${i}" style="left:${8 + i * 15}%;top:${24 + (i % 3) * 22}%" aria-label="Annotation ${esc(row[0])}">${i + 1}</button>`).join("")}<div class="ba-wire"></div></div>
           <div class="ba-after"><span class="ba-tag">After</span><b>${r.score}/100</b><span>${esc(r.verdict)}</span></div>
         </div>${auxSlider("Reveal the redesign", null)}${detail(r)}`,
       bind(root) { bindPick(root); bindAux(root, () => render(lastR)); }

@@ -1,6 +1,6 @@
 {
  "name": "saas-metrics-command-centre",
- "version": "1.2.0",
+ "version": "2.0.0",
  "private": false,
  "type": "module",
  "description": "One operating view for SaaS and AI cost",

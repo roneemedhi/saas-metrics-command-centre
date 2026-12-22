@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SaaS Metrics Command Centre, One operating view for SaaS and AI cost</title>
@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#FFFFFF"><link rel="stylesheet" href="src/styles.css"><link rel="stylesheet" href="src/archetype.css">
 <script src="https://auth.productbyronee.me/admin-check.js" defer></script>
 </head>
-<body class="arch-terminal">
+<body class="arch-terminal" v2-saas-metrics-command-centre">
 <a class="skip-link" href="#dashboard">Skip to dashboard</a>
 <div id="offline-banner" class="offline-banner" role="status" hidden>You are offline. The dashboard keeps working with your on-device data.</div>
 <div id="app-error" class="app-error" role="alert" hidden></div>
@@ -26,15 +26,7 @@
 <span class="badge" id="admin-badge" hidden>Admin</span>
 </div></div></header>
 <main class="wrap">
-<section class="hero">
-<div><p class="eyebrow">Free AI dashboard · No sign-up · On-device</p>
-<h1>One operating view for SaaS and AI cost</h1><p class="lede">Revenue, retention, support and AI cost live in five dashboards. Health score, alerts and scenario planner in one view.</p>
-<p class="muted">For SaaS founders and product leaders. Inputs: MRR USD, Monthly growth %, Monthly churn %, Activation %, Support tickets per 100 users, AI cost % of revenue.</p>
-<div class="actions"><a class="btn primary" href="#dashboard">Open dashboard</a><a class="btn" href="#atlas">Explore 710 AI terms</a></div>
-<div id="chips" aria-label="Contextual AI concepts" style="margin-top:14px"></div></div>
-<div class="heroart" aria-hidden="true"><canvas id="hero-canvas"></canvas><div class="score"><span data-i18n="verdict">Verdict</span><b id="score">–</b><span id="verdict">Loading</span></div></div>
-</section>
-<section class="stage" aria-label="Pulse terminal"><div class="stage-head"><h2>Pulse terminal</h2><p class="muted">Ticker, sparklines and a scenario dial wired to the dashboard.</p></div><div class="stage-body" id="stage-body"><p class="muted">Loading interactive stage…</p></div></section>
+<div class="v2-banner" aria-hidden="true">MRR ▲ · CHURN ▼ · AI MARGIN — LIVE</div>
 <section id="dashboard" class="grid" aria-label="Dashboard">
 <div class="card span4"><h2>Your inputs</h2><div id="fields"></div>
 <div class="actions"><button class="btn" id="sample" type="button" data-i18n="sample">Load sample</button><button class="btn" id="reset" type="button" data-i18n="reset">Reset</button></div>
@@ -45,6 +37,15 @@
 <div class="actions"><button class="btn primary" id="export" type="button" data-i18n="export">Export report</button><button class="btn" id="copy" type="button">Copy summary</button>
 <a class="btn" href="https://productbyronee.me" rel="noopener">Premium help, enquiry only</a></div></div>
 <div class="card span12"><h2>Detail table</h2><div style="overflow-x:auto"><table><thead><tr><th>Item</th><th>Value</th><th>Status</th><th>Next step</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</section>
+<section class="stage" aria-label="Pulse terminal"><div class="stage-head"><h2>Pulse terminal</h2><p class="muted">Ticker, sparklines and a scenario dial wired to the dashboard.</p></div><div class="stage-body" id="stage-body"><p class="muted">Loading interactive stage…</p></div></section>
+<section class="hero">
+<div><p class="eyebrow">Free AI dashboard · No sign-up · On-device</p>
+<h1>One operating view for SaaS and AI cost</h1><p class="lede">Revenue, retention, support and AI cost live in five dashboards. Health score, alerts and scenario planner in one view.</p>
+<p class="muted">For SaaS founders and product leaders. Inputs: MRR USD, Monthly growth %, Monthly churn %, Activation %, Support tickets per 100 users, AI cost % of revenue.</p>
+<div class="actions"><a class="btn primary" href="#dashboard">Open dashboard</a><a class="btn" href="#atlas">Explore 710 AI terms</a></div>
+<div id="chips" aria-label="Contextual AI concepts" style="margin-top:14px"></div></div>
+<div class="heroart" aria-hidden="true"><canvas id="hero-canvas"></canvas><div class="score"><span data-i18n="verdict">Verdict</span><b id="score">–</b><span id="verdict">Loading</span></div></div>
 </section>
 <section id="atlas" class="card" aria-label="AI Concept Atlas">
 <h2 data-i18n="atlas">AI Concept Atlas</h2>

@@ -36,5 +36,5 @@ https://productbyronee.me
 MIT
 
 
-## Design, v1.2.0
-Unique terminal archetype with a live interactive stage (Pulse terminal), distinct navigation, hero, dashboard composition, chart style and motion. Free, on-device, no payments.
+## Design, v2.0.0
+Bespoke design system: terminal black/green, dense monospace tables, dashboard first. Anti-slop art direction, distinct first-viewport silhouette and page architecture, purposeful motion with reduced-motion support, dark/light, English/Hindi/Spanish.
