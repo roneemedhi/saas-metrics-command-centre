@@ -1,37 +1,51 @@
 # SaaS Metrics Command Centre
 
-One operating view for SaaS and AI cost.
+> Track SaaS revenue, retention, support and AI cost in one operating dashboard.
+
+Revenue, retention, support and AI cost usually live in five dashboards. This command centre brings them into one operating view for SaaS founders and product leaders.
 
 🚀 **Live Interactive Demo:** [Launch App](https://saasmetrics.productbyronee.me)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
-## Who it helps
-SaaS founders and product leaders. Revenue, retention, support and AI cost live in five dashboards.
+![SaaS Metrics Command Centre live demo home screen](docs/preview-desktop.jpg)
 
-## What it does
-- Dashboard with live inputs, score, KPI cards, chart, detail table, recommendations, saved on-device state and report export.
-- Searchable AI Concept Atlas with 710 AI terms across 12 categories, plain-English definition, why it matters, example, risk and related terms.
-- Contextual concept chips, English/Hindi/Spanish UI switcher, dark/light mode, reduced-motion support, responsive mobile-first layout.
-- Free to use, no sign-up, no payments. Premium help is enquiry-only via the portfolio below.
+## Overview
 
-## Run locally
-Open `index.html` through any static server, for example `python3 -m http.server 8000`, then visit http://localhost:8000.
+An interactive dashboard with live inputs, scores, charts and recommendations, plus a searchable AI Concept Atlas of 710 terms across 12 categories. State is saved on-device and reports can be exported.
 
-## Engineering
-Architecture, threat model, SLOs, runbook and an honest concept-by-concept map (implemented vs platform vs not applicable) live in [ENGINEERING.md](ENGINEERING.md). Static site, no backend, no database, no secrets.
+## Who it is for
 
-## Test
-`npm test`
+SaaS founders and product leaders reviewing business health and AI cost together.
 
-## Competitors and gap
-Alternatives: SaaS analytics, BI dashboards. Gap: SaaS health plus AI cost in one verdict.
+## Key Capabilities
 
-## Success metrics and kill criteria
-Activation: dashboard interaction rate. Retention: repeat visits in 30 days. Willingness-to-pay signal: premium enquiries. Kill or pivot if no repeat use or enquiries after distribution.
+- Review revenue, retention, support and AI cost in one dashboard.
+- Adjust live inputs and see scores, KPI cards, charts and recommendations update.
+- Search the AI Concept Atlas for plain-English definitions, examples and risks.
+- Switch the interface between English, Hindi and Spanish, with dark and light modes.
+
+## Tech Stack
+
+Static HTML, CSS and JavaScript. No backend, no database and no runtime dependencies in `package.json`.
+
+## Quickstart
+
+```bash
+npm start
+```
+
+Then open http://localhost:8000
+
+Run the tests with:
+
+```bash
+npm test
+```
+
+## Contributing
+
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, keep changes focused, and describe how you tested them. Never commit secrets, API keys or personal information.
 
 ## Licence
-MIT
 
-
-## Design, v2.0.0
-Bespoke design system: terminal black/green, dense monospace tables, dashboard first. Anti-slop art direction, distinct first-viewport silhouette and page architecture, purposeful motion with reduced-motion support, dark/light, English/Hindi/Spanish.
+MIT, see [LICENSE](LICENSE).
