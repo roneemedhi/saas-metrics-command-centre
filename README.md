@@ -9,6 +9,8 @@ Revenue, retention, support and AI cost usually live in five dashboards. This co
 
 ![SaaS Metrics Command Centre live demo home screen](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 An interactive dashboard with live inputs, scores, charts and recommendations, plus a searchable AI Concept Atlas of 710 terms across 12 categories. State is saved on-device and reports can be exported.
