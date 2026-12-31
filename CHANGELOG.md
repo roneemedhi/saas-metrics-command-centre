@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.0] - 2026-12-31
+- External pre-paint theme.js with saved choice (legacy key honoured), else system preference, WCAG AA text in both themes, 48px controls, overlap-free layout 320 to 2560px.
+- CSP _headers kept with external scripts only, script-src 'self' plus the auth host, no unsafe-inline.
+- MRR clamped 0 to 1,000,000 USD and percentages to their stated ranges, limits explained on the page when an input is limited, series bounded 0 to 100, never NaN or Infinity.
+
+
 ## 2.0.0, 2026-12-22
 - Major unique redesign: bespoke first-viewport silhouette and page architecture for this app (mrr ▲ · churn ▼ · ai margin — live), anti-slop art direction, purposeful motion. Core workflow, calculations, export, 710-term Atlas, engineering hardening and footer preserved.
 

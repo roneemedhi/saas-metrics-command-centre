@@ -88,11 +88,15 @@ export const CONFIG={
   "north-star metric"
  ]
 }
-export function clamp(x,lo,hi){return Math.min(hi,Math.max(lo,x))}
-export function compute(v){
+export function clamp(x,lo,hi){const n=Number(x);return Number.isFinite(n)?Math.min(hi,Math.max(lo,n)):lo}
+// Every input is limited to its stated field range (MRR 0 to 1,000,000 USD,
+// percentages to their own ranges) before any maths, so wild or stored
+// values can never produce NaN, Infinity or a negative bar.
+export function sanitizeInputs(v){const out={...CONFIG.defaults};if(v&&typeof v==='object'){for(const f of CONFIG.fields){if(f.k in v)out[f.k]=clamp(v[f.k],f.mn,f.mx)}}return out}
+export function compute(input){const v=sanitizeInputs(input);
 const score=Math.round(clamp(50+v.growth*2-v.churn*4+v.activation*.3-v.support*.4-v.aicost*.5,5,98));
 const proj=Math.round(v.mrr*Math.pow(1+(v.growth-v.churn)/100,6));
 const rows=[['MRR','$'+v.mrr.toLocaleString(),'Now',''],['6-month projection','$'+proj.toLocaleString(),v.growth>v.churn?'Growing':'Shrinking','Net of churn'],['Activation',v.activation+'%',v.activation>=50?'Healthy':'Fix onboarding',''],['AI cost',v.aicost+'% revenue',v.aicost<=15?'Controlled':'Optimise routing','']];
 const recs=[v.churn>5?'Churn is the leak, fix retention before acquisition.':'Retention is workable, push activation next.','Track AI cost per successful outcome weekly.','Alert on churn, activation and AI cost, review every Monday.'];
-return {score,verdict:score>=75?'Healthy SaaS':score>=55?'Watch the leaks':'Fix fundamentals',kpis:[['MRR','$'+v.mrr.toLocaleString()],['6-mo MRR','$'+proj.toLocaleString()],['Net growth',(v.growth-v.churn)+'%']],series:[['Growth',clamp(v.growth*4,0,100)],['Retention',100-v.churn*5],['Activation',v.activation],['Support health',100-v.support*2],['AI margin',100-v.aicost*2]],rows,recs}
+return {score,verdict:score>=75?'Healthy SaaS':score>=55?'Watch the leaks':'Fix fundamentals',kpis:[['MRR','$'+v.mrr.toLocaleString()],['6-mo MRR','$'+proj.toLocaleString()],['Net growth',(v.growth-v.churn)+'%']],series:[['Growth',clamp(v.growth*4,0,100)],['Retention',clamp(100-v.churn*5,0,100)],['Activation',clamp(v.activation,0,100)],['Support health',clamp(100-v.support*2,0,100)],['AI margin',clamp(100-v.aicost*2,0,100)]],rows,recs}
 }

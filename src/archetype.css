@@ -145,3 +145,34 @@ main.wrap{max-width:none;padding:0 22px}.v2-banner{color:var(--accent);letter-sp
 @media(max-width:480px){.brand{letter-spacing:.02em}.v2-banner{letter-spacing:.14em}header .wrap{padding:0 12px}}
 
 @media(max-width:900px){#dashboard .span4,#dashboard .span8,#dashboard .span12{grid-column:span 12!important}}
+
+/* Batch 7 UI/UX audit, 31 Dec 2026: real AA light theme (v2 hard-coded dark
+   surfaces only apply in dark), 48px controls, flat terminal/bars, no 3D. */
+:root{color-scheme:light;--muted:#33594a;--accent:#0a6b3c}
+html[data-theme="dark"]{color-scheme:dark;--muted:#9fd8b8;--accent:#2ee66b}
+html[data-theme="light"] body{background:#eef6f0;color:#0c2b1a}
+html[data-theme="light"] header{background:#eef6f0;border-bottom-color:#9db8a8}
+html[data-theme="light"] .card{background:#f4faf6;color:#0c2b1a}
+html[data-theme="light"] .kpi,html[data-theme="light"] .chip,html[data-theme="light"] .term,
+html[data-theme="light"] .stage-chip,html[data-theme="light"] .stage-tag,
+html[data-theme="light"] select,html[data-theme="light"] input[type=search],
+html[data-theme="light"] input[type=number]{background:#ffffff;color:#0c2b1a}
+html[data-theme="light"] .stage-body{background:#ffffff}
+html[data-theme="light"] .btn{background:#ffffff;color:#0c2b1a}
+html[data-theme="light"] .btn.primary,html[data-theme="light"] .badge,
+html[data-theme="light"] .brand b{background:#0a6b3c;color:#ffffff}
+html[data-theme="dark"] .btn.primary,html[data-theme="dark"] .badge,
+html[data-theme="dark"] .brand b{background:#2ee66b;color:#03170a}
+.eyebrow{color:#0a6b3c}html[data-theme="dark"] .eyebrow{color:#5eead4}
+.navlinks a,.brand,footer a,.controls label{display:inline-flex;align-items:center;min-height:48px;padding:6px 4px}
+.btn,.chip{min-height:48px}.chip{display:inline-flex;align-items:center}
+select,input[type=search],input[type=number]{min-height:48px}
+input::placeholder{color:var(--muted);opacity:1}
+.kpi,.card,.term,.field{min-width:0;overflow-wrap:break-word}.kpi b{overflow-wrap:anywhere}
+.bar-row{grid-template-columns:minmax(0,150px) minmax(0,1fr) 64px}.bar-row b{white-space:nowrap;text-align:right}
+@media(max-width:520px){.bar-row{grid-template-columns:minmax(0,98px) minmax(0,1fr) 58px}.card{padding:14px}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stage-chip,.stage-tag{min-height:48px}
+.stage-aux input{min-height:48px}
+.terminal,.term-cell{overflow-wrap:break-word;min-width:0}
+@media(prefers-reduced-motion:reduce){.ticker span{animation:none}}
