@@ -1,0 +1,18 @@
+import assert from "node:assert";
+import { CONFIG, compute, sanitizeInputs, clamp } from "../src/logic.js";
+assert.equal(clamp(2000000, 0, 1000000), 1000000);
+assert.equal(clamp("junk", 0, 100), 0);
+assert.equal(clamp(Infinity, 0, 100), 0);
+const wild = sanitizeInputs({ mrr: 2000000, growth: 999, churn: -5, activation: 500, support: "x", aicost: Infinity });
+assert.equal(wild.mrr, 1000000);
+assert.equal(wild.growth, 50);
+assert.equal(wild.churn, 0);
+assert.equal(wild.activation, 100);
+const r = compute({ mrr: 2000000, growth: 999, churn: 30, activation: 500, support: 500, aicost: 500 });
+assert.ok(Number.isFinite(r.score) && r.score >= 0 && r.score <= 100);
+for (const [, v] of r.series) assert.ok(v >= 0 && v <= 100, "series bounded 0..100");
+assert.ok(!JSON.stringify(r).includes("NaN") && !JSON.stringify(r).includes("Infinity"));
+const junk = compute(null);
+assert.ok(Number.isFinite(junk.score));
+assert.equal(compute(CONFIG.defaults).score, compute({ ...CONFIG.defaults }).score);
+console.log("saas-metrics-command-centre edge tests passed");

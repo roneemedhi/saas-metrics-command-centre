@@ -1,12 +1,12 @@
 {
- "name": "saas-metrics-command-centre",
- "version": "2.0.0",
- "private": false,
- "type": "module",
- "description": "One operating view for SaaS and AI cost",
- "scripts": {
-  "test": "node --test tests/*.test.mjs",
-  "start": "python3 -m http.server 8000"
- },
- "license": "MIT"
+  "name": "saas-metrics-command-centre",
+  "version": "2.1.0",
+  "private": false,
+  "type": "module",
+  "description": "One operating view for SaaS and AI cost",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
 }

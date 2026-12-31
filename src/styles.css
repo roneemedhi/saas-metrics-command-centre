@@ -58,3 +58,20 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);t
 .offline-banner,.app-error{padding:10px 16px;text-align:center;font-weight:600;background:var(--surface);border-bottom:1px solid var(--line)}
 .app-error{background:color-mix(in srgb,var(--err) 14%,var(--bg))}
 [aria-invalid="true"]{outline:2px solid var(--err)}
+
+/* Batch 7 UI/UX audit, 31 Dec 2026: AA light/dark via external theme.js, flat bars/terminal, no 3D. */
+:root{color-scheme:light;--muted:#3d5875;--accent:#00795a}
+html[data-theme="dark"]{color-scheme:dark;--muted:#b9b9c4;--accent:#00a676}
+.btn.primary,.badge,.brand b,.heroart .score{background:var(--accent);color:#ffffff}
+html[data-theme="dark"] .btn.primary,html[data-theme="dark"] .badge,html[data-theme="dark"] .brand b,html[data-theme="dark"] .heroart .score{color:#141414}
+.eyebrow{color:#00795a}html[data-theme="dark"] .eyebrow{color:#5eead4}
+.navlinks a,.brand,footer a,.controls label{display:inline-flex;align-items:center;min-height:48px;padding:6px 4px}
+.btn,.chip{min-height:48px}
+.chip{display:inline-flex;align-items:center}
+select,input[type=search],input[type=number]{min-height:48px}
+input::placeholder{color:var(--muted);opacity:1}
+.kpi,.card,.term,.field{min-width:0;overflow-wrap:break-word}
+.kpi b{overflow-wrap:anywhere}
+.bar-row{grid-template-columns:minmax(0,150px) minmax(0,1fr) 64px}
+@media(max-width:520px){.bar-row{grid-template-columns:minmax(0,96px) minmax(0,1fr) 52px}.wrap{padding:0 14px}.card{padding:16px}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
